@@ -17,3 +17,9 @@ demo_output/
 .claude/
 sandbox/
 benchmark_results/
+
+# Local presentation material, not part of the app
+LeaseDesk Blueprint.html
+LeaseDesk Blueprint.pdf
+LeaseDesk Talk Script.md
+rewrite-history.sh

@@ -12,13 +12,15 @@ The dashboard opens on the day's agenda: option notice deadlines (with reminders
 ahead), lease expirations and commencements, rent increases, and expiring insurance certificates.
 Any other day can be picked to see what falls on it.
 
-LeaseDesk also builds on those terms to do three property management jobs:
+LeaseDesk also builds on those terms to do four property management jobs:
 
 - **Rent roll check.** Compares an accounting system's rent roll with each lease, including its
   amendments.
 - **Insurance tracking.** Checks each tenant's certificate of insurance against the landlord's
   requirements.
 - **Partner distributions.** Splits partnership distributions through a preferred-return waterfall.
+- **Yardi Breeze tenant import.** Writes approved tenants into Breeze's tenant import template
+  (Excel or CSV), leaving out, with the reason, any tenant it can't fill in correctly.
 
 LeaseDesk is in use at a small commercial real estate company. All 31 of its properties (261 lease
 documents) have been abstracted, and review of the abstracts is under way.
@@ -71,6 +73,7 @@ property folders ──► library.py: index files, pick out lease documents (ru
              corrections.py: how often reviewers changed the AI draft
              agenda.py: everything falling on a given day, for the dashboard
              rentroll.py: billed rent (accounting export) vs. merged lease terms
+             yardi.py: Yardi Breeze tenant import file from merged lease terms
              insurance.py: certificates of insurance vs. requirements (Claude reads the PDF)
              distributions.py: pro rata and waterfall partner distributions
 ```
@@ -222,7 +225,7 @@ workflow (`benchmark.yml`) runs the paid benchmark when an `ANTHROPIC_API_KEY` s
 ## Testing
 
 ```bash
-.venv/bin/pytest        # 173 tests, about 60 seconds
+.venv/bin/pytest        # 189 tests, about 60 seconds
 ```
 
 - **Offline:** the suite runs with no network access. The Anthropic API is replaced by an httpx

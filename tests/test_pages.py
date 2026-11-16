@@ -92,6 +92,17 @@ def test_tenants_search_filters_the_list(app):
     assert "1 of 10 tenants" in texts(at)
 
 
+def test_tenants_page_builds_the_yardi_import_file(app):
+    at = app.open("views/tenants.py")
+    preview = at.dataframe[1].value
+    assert list(preview.columns[:6]) == ["Property_Name", "Unit_Code", "LastName", "LeaseFromDate", "LeaseToDate",
+                                         "Rent"]
+    assert f"{len(preview)} tenants in the file." in texts(at) and len(preview) > 0
+    at.multiselect(key="yardi-props").set_value(["Maple Ridge Plaza"]).run()
+    assert not at.exception
+    assert set(at.dataframe[1].value["Property_Name"]) == {"Maple Ridge Plaza"}
+
+
 def test_library_search_finds_a_tenant(app):
     at = app.open("views/library.py")
     at.text_input[0].input("Tri-County").run()
