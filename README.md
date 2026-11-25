@@ -8,10 +8,6 @@ linked to the page and quote it came from. A person reviews each abstract, side 
 lease, before it is used. Approved abstracts feed a searchable lease library and a calendar of
 expirations, option deadlines and rent increases, exportable to Excel and to calendar apps.
 
-LeaseDesk is in use at a small commercial real estate company. It is being rolled out across the
-company's retail lease portfolio, one property at a time: so far, one of 31 properties (22 lease
-documents) has been abstracted.
-
 ## Sample output
 
 From one of the benchmark's synthetic leases: a seven-year lease whose pro-rata share is given only
